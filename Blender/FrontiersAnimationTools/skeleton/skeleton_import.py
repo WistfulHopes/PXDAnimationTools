@@ -25,8 +25,10 @@ class HedgehogSkeletonImport(bpy.types.Operator, ImportHelper):
         default="*.skl.pxd",
         options={'HIDDEN'},
     )
-    filepath: StringProperty(subtype='FILE_PATH', )
-    files: CollectionProperty(type=bpy.types.PropertyGroup)
+
+    # filepath: StringProperty(subtype='FILE_PATH')
+    directory:  StringProperty(subtype='DIR_PATH')
+    files:      CollectionProperty(type=bpy.types.OperatorFileListElement)
 
     use_yx_orientation: BoolProperty(
         name="Convert to YX Bone Orientation",
@@ -118,7 +120,7 @@ class HedgehogSkeletonImport(bpy.types.Operator, ImportHelper):
     def execute(self, context):
         bpy.ops.object.select_all(action='DESELECT')
         for file in self.files:
-            skel_file = open(os.path.join(os.path.dirname(self.filepath), file.name), "rb")
+            skel_file = open(os.path.join(self.directory, file.name), "rb")
             if not self.skel_check(skel_file):
                 return {'CANCELLED'}
 

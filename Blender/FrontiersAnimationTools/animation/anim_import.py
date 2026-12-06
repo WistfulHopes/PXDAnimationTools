@@ -211,8 +211,10 @@ class FrontiersAnimImport(bpy.types.Operator, ImportHelper):
         default="*.anm.pxd",
         options={'HIDDEN'},
     )
-    filepath: StringProperty(subtype='FILE_PATH', )
-    files: CollectionProperty(type=bpy.types.PropertyGroup)
+
+    # filepath: StringProperty(subtype='FILE_PATH')
+    directory:  StringProperty(subtype='DIR_PATH')
+    files:      CollectionProperty(type=bpy.types.OperatorFileListElement)
 
     bool_yx_skel: BoolProperty(
         name="Use YX Bone Orientation",
@@ -304,7 +306,7 @@ class FrontiersAnimImport(bpy.types.Operator, ImportHelper):
 
         for f, file in enumerate(self.files):
             # Begin import
-            anim_file = open(os.path.join(os.path.dirname(self.filepath), file.name), "rb")
+            anim_file = open(os.path.join(self.directory, file.name), "rb")
             anim_param = PXDAnimParam(anim_file)
             self.progress.update_frame_count(anim_param.frame_count)
             self.progress.resume(frame_num=-1, name=file.name, item_num=f)
